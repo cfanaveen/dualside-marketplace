@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Portal — DualSide Marketplace</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <div class="page-header">
+    <nav class="nav">
+      <div class="nav-brand">🛒 DualSide</div>
+      <div class="nav-links">
+        <a href="/index.html">Home</a>
+        <a href="/seller.html">Seller Portal</a>
+        <span id="user-badge" style="background:rgba(255,255,255,.2); border-radius:20px; padding:.3rem .9rem; font-size:.85rem; color:white;"></span>
+      </div>
+    </nav>
+    <div class="page-title">
+      <h1>🛍️ Buyer Portal</h1>
+      <p>Discover products with AI-powered recommendations and your personal shopping assistant</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom:3rem;">
+    <!-- Login selector -->
+    <div id="login-section" class="card" style="margin-bottom:1.5rem;">
+      <div class="card-body">
+        <h3 style="margin-bottom:.75rem;">👋 Select your account</h3>
+        <div id="buyer-list" style="display:flex; gap:.75rem; flex-wrap:wrap;"></div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" data-tab="browse">🏪 Browse Products</div>
+      <div class="tab" data-tab="ai-rec">✨ AI Recommendations</div>
+      <div class="tab" data-tab="chat">🤖 Shopping Assistant</div>
+      <div class="tab" data-tab="orders">📦 My Orders</div>
+    </div>
+
+    <!-- Tab: Browse -->
+    <div id="tab-browse" class="tab-content">
+      <div class="search-bar">
+        <input id="search-input" type="text" placeholder="🔍 Search products..." />
+        <select id="sort-select" class="form-control" style="width:auto;">
+          <option value="rating">Top Rated</option>
+          <option value="price_asc">Price: Low → High</option>
+          <option value="price_desc">Price: High → Low</option>
+          <option value="newest">Newest</option>
+        </select>
+        <button class="btn btn-primary" onclick="loadProducts()">Search</button>
+      </div>
+      <div id="category-chips" class="filter-chips"></div>
+      <div id="products-grid" class="grid grid-3"></div>
+    </div>
+
+    <!-- Tab: AI Recommendations -->
+    <div id="tab-ai-rec" class="tab-content" style="display:none;">
+      <div class="card">
+        <div class="card-body">
+          <div class="ai-panel-title" style="font-size:1.1rem; margin-bottom:1rem;">
+            ✨ Get Personalized AI Recommendations
+          </div>
+          <div class="grid cols-2" style="gap:1rem;">
+            <div class="form-group">
+              <label class="form-label">What are you looking for?</label>
+              <textarea id="rec-preferences" class="form-control" rows="3" placeholder="e.g. I love music and want something for my home office. Looking for quality tech products..."></textarea>
+            </div>
+            <div>
+              <div class="form-group">
+                <label class="form-label">Budget (optional)</label>
+                <input id="rec-budget" type="number" class="form-control" placeholder="e.g. 100" />
+              </div>
+            </div>
+          </div>
+          <button id="rec-btn" class="btn btn-primary" onclick="getAIRecommendations()">
+            ✨ Get AI Recommendations
+          </button>
+        </div>
+      </div>
+      <div id="rec-results" style="margin-top:1.5rem;"></div>
+    </div>
+
+    <!-- Tab: Shopping Assistant Chat -->
+    <div id="tab-chat" class="tab-content" style="display:none;">
+      <div class="card">
+        <div class="card-body" style="padding-bottom:0;">
+          <div class="ai-panel-title" style="font-size:1.1rem; margin-bottom:1rem;">
+            🤖 AI Shopping Assistant
+            <span style="font-size:.8rem; font-weight:400; color:var(--text-muted); margin-left:.5rem;">Powered by Claude</span>
+          </div>
+        </div>
+        <div class="chat-container" style="border:none; border-top:1px solid var(--border); border-radius:0 0 var(--radius) var(--radius);">
+          <div id="chat-messages" class="chat-messages">
+            <div class="chat-msg assistant">
+              <div class="avatar">🤖</div>
+              <div class="chat-bubble">
+                Hi! I'm your AI shopping assistant powered by Claude. I can help you find products, answer questions, and suggest the best options based on your needs. What are you looking for today?
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input id="chat-input" type="text" placeholder="Ask me anything about our products..." onkeypress="if(event.key==='Enter') sendChat()" />
+            <button class="btn btn-primary btn-sm" onclick="sendChat()">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Orders -->
+    <div id="tab-orders" class="tab-content" style="display:none;">
+      <div id="orders-list">
+        <div class="empty-state"><span class="icon">📦</span>Select an account to view orders</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title"></h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API = '/api/buyer';
+    let currentUser = null;
+    let currentCategory = 'all';
+    let chatMessages = [];
+
+    // ── Init ──────────────────────────────────────────────────────────
+    async function init() {
+      await loadBuyers();
+      await loadCategories();
+      await loadProducts();
+      setupTabs();
+    }
+
+    // ── Auth / Users ──────────────────────────────────────────────────
+    async function loadBuyers() {
+      const buyers = await fetch(`${API}/users`).then(r => r.json());
+      const el = document.getElementById('buyer-list');
+      el.innerHTML = buyers.map(b => `
+        <button class="btn btn-outline btn-sm" onclick="selectUser(${JSON.stringify(b).replace(/"/g, '&quot;')})">
+          ${b.avatar} ${b.name}
+        </button>
+      `).join('');
+    }
+
+    function selectUser(user) {
+      currentUser = user;
+      document.getElementById('user-badge').textContent = `${user.avatar} ${user.name}`;
+      document.getElementById('login-section').style.display = 'none';
+      showToast(`Welcome back, ${user.name}!`, 'success');
+      if (document.getElementById('tab-orders').style.display !== 'none') loadOrders();
+    }
+
+    // ── Categories ────────────────────────────────────────────────────
+    async function loadCategories() {
+      const cats = await fetch(`${API}/products/categories`).then(r => r.json());
+      const el = document.getElementById('category-chips');
+      el.innerHTML = `<span class="chip active" data-cat="all" onclick="setCategory('all', this)">All</span>` +
+        cats.map(c => `<span class="chip" data-cat="${c}" onclick="setCategory('${c}', this)">${c}</span>`).join('');
+    }
+
+    function setCategory(cat, el) {
+      currentCategory = cat;
+      document.querySelectorAll('#category-chips .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      loadProducts();
+    }
+
+    // ── Products ──────────────────────────────────────────────────────
+    async function loadProducts() {
+      const search = document.getElementById('search-input').value;
+      const sort = document.getElementById('sort-select').value;
+      const qs = new URLSearchParams({ sort });
+      if (search) qs.set('search', search);
+      if (currentCategory !== 'all') qs.set('category', currentCategory);
+
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = '<div class="loader"><div class="spinner"></div> Loading products...</div>';
+
+      const products = await fetch(`${API}/products?${qs}`).then(r => r.json());
+      if (!products.length) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><span class="icon">🔍</span>No products found</div>';
+        return;
+      }
+      grid.innerHTML = products.map(p => productCard(p)).join('');
+    }
+
+    function productCard(p) {
+      const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
+      const tags = (() => { try { return JSON.parse(p.tags).slice(0,3); } catch { return []; } })();
+      return `
+        <div class="card product-card" onclick="openProduct('${p.id}')">
+          <span class="product-emoji">${p.image_url}</span>
+          <div class="product-info">
+            <div class="product-category">${p.category}</div>
+            <div class="product-title">${p.title}</div>
+            <div class="product-desc">${p.description}</div>
+            <div style="margin-bottom:.5rem;">${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+            <div class="product-footer">
+              <span class="product-price">$${p.price.toFixed(2)}</span>
+              <span class="product-rating"><span class="stars">${stars}</span> ${p.rating} (${p.review_count})</span>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // ── Product Detail ────────────────────────────────────────────────
+    async function openProduct(id) {
+      const { product: p, reviews } = await fetch(`${API}/products/${id}`).then(r => r.json());
+      const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
+
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-body').innerHTML = `
+        <div style="display:flex; gap:1rem; margin-bottom:1.25rem; flex-wrap:wrap;">
+          <span style="font-size:4rem;">${p.image_url}</span>
+          <div>
+            <div class="product-category">${p.category}</div>
+            <div style="font-size:1.6rem; font-weight:700; color:var(--primary);">$${p.price.toFixed(2)}</div>
+            <div class="product-rating"><span class="stars">${stars}</span> ${p.rating}/5 · ${p.review_count} reviews</div>
+            <div style="margin-top:.35rem; font-size:.85rem; color:var(--text-muted);">Sold by: ${p.seller_avatar} ${p.seller_name}</div>
+            <div style="margin-top:.35rem; font-size:.85rem;">
+              <span class="badge ${p.stock > 10 ? 'badge-success' : p.stock > 0 ? 'badge-warning' : 'badge-danger'}">
+                ${p.stock > 10 ? 'In Stock' : p.stock > 0 ? `Only ${p.stock} left` : 'Out of Stock'}
+              </span>
+            </div>
+          </div>
+        </div>
+        <p style="margin-bottom:1.25rem;">${p.description}</p>
+
+        ${p.stock > 0 ? `
+          <button class="btn btn-primary btn-block" style="margin-bottom:1.25rem;" onclick="placeOrder('${p.id}', '${p.title}')">
+            🛒 Add to Order
+          </button>` : ''}
+
+        <!-- AI Q&A -->
+        <div class="ai-panel" style="margin-bottom:1.25rem;">
+          <div class="ai-panel-title">💬 Ask AI About This Product</div>
+          <div style="display:flex; gap:.5rem;">
+            <input id="qa-input-${p.id}" class="form-control" placeholder="e.g. Is this good for beginners?" />
+            <button class="btn btn-primary btn-sm" onclick="askProductQuestion('${p.id}')">Ask</button>
+          </div>
+          <div id="qa-result-${p.id}" class="ai-result" style="display:none;"></div>
+        </div>
+
+        <!-- AI Review Summary -->
+        <div class="ai-panel" style="margin-bottom:1.25rem;">
+          <div class="ai-panel-title">📊 AI Review Analysis</div>
+          <button class="btn btn-outline btn-sm" onclick="loadReviewSummary('${p.id}')">Analyze Reviews with AI</button>
+          <div id="review-summary-${p.id}"></div>
+        </div>
+
+        <!-- Reviews -->
+        <h4 style="margin-bottom:.75rem;">Customer Reviews (${reviews.length})</h4>
+        ${reviews.length === 0 ? '<p style="color:var(--text-muted);">No reviews yet.</p>' :
+          reviews.map(r => `
+            <div style="border-bottom:1px solid var(--border); padding:.75rem 0;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:.25rem;">
+                <strong>${r.buyer_avatar} ${r.buyer_name}</strong>
+                <span class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+              </div>
+              <p style="font-size:.88rem; color:var(--text-muted);">${r.comment}</p>
+            </div>`).join('')
+        }
+
+        <!-- Add Review -->
+        ${currentUser ? `
+          <div style="margin-top:1rem;">
+            <h4 style="margin-bottom:.75rem;">Write a Review</h4>
+            <div class="star-input" id="star-${p.id}" style="margin-bottom:.5rem;">
+              ${[1,2,3,4,5].map(n=>`<span onclick="setRating('${p.id}',${n})" data-v="${n}">☆</span>`).join('')}
+            </div>
+            <textarea id="review-comment-${p.id}" class="form-control" rows="2" placeholder="Share your thoughts..."></textarea>
+            <button class="btn btn-success btn-sm" style="margin-top:.5rem;" onclick="submitReview('${p.id}')">Submit Review</button>
+          </div>` : ''}
+      `;
+
+      document.getElementById('product-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('product-modal').classList.remove('open');
+    }
+    document.getElementById('product-modal').addEventListener('click', e => {
+      if (e.target.id === 'product-modal') closeModal();
+    });
+
+    // ── Order ──────────────────────────────────────────────────────────
+    async function placeOrder(productId, title) {
+      if (!currentUser) { showToast('Please select an account first', 'error'); return; }
+      const res = await fetch(`${API}/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ buyer_id: currentUser.id, product_id: productId, quantity: 1 })
+      }).then(r => r.json());
+      if (res.success) {
+        showToast(`✅ Order placed for ${title}!`, 'success');
+        closeModal();
+        loadProducts();
+      } else {
+        showToast(res.error || 'Order failed', 'error');
+      }
+    }
+
+    // ── Reviews ────────────────────────────────────────────────────────
+    let ratings = {};
+    function setRating(productId, val) {
+      ratings[productId] = val;
+      const stars = document.querySelectorAll(`#star-${productId} span`);
+      stars.forEach(s => {
+        s.textContent = parseInt(s.dataset.v) <= val ? '★' : '☆';
+        s.classList.toggle('active', parseInt(s.dataset.v) <= val);
+      });
+    }
+
+    async function submitReview(productId) {
+      if (!currentUser) { showToast('Please select an account first', 'error'); return; }
+      const rating = ratings[productId];
+      if (!rating) { showToast('Please select a star rating', 'error'); return; }
+      const comment = document.getElementById(`review-comment-${productId}`).value;
+      const res = await fetch(`${API}/reviews`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product_id: productId, buyer_id: currentUser.id, rating, comment })
+      }).then(r => r.json());
+      if (res.success) { showToast('Review submitted!', 'success'); closeModal(); }
+    }
+
+    // ── AI: Product Q&A ───────────────────────────────────────────────
+    async function askProductQuestion(productId) {
+      const input = document.getElementById(`qa-input-${productId}`);
+      const resultEl = document.getElementById(`qa-result-${productId}`);
+      if (!input.value.trim()) return;
+      resultEl.style.display = 'block';
+      resultEl.textContent = 'Thinking...';
+      resultEl.classList.add('ai-typing');
+      const res = await fetch(`${API}/ai/question`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product_id: productId, question: input.value })
+      }).then(r => r.json());
+      resultEl.classList.remove('ai-typing');
+      resultEl.textContent = res.answer || res.error || 'No response.';
+    }
+
+    // ── AI: Review Summary ────────────────────────────────────────────
+    async function loadReviewSummary(productId) {
+      const el = document.getElementById(`review-summary-${productId}`);
+      el.innerHTML = '<div class="loader"><div class="spinner"></div> Analyzing reviews...</div>';
+      const data = await fetch(`${API}/ai/review-summary`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product_id: productId })
+      }).then(r => r.json());
+
+      const sentColor = { positive: '#48BB78', mixed: '#ECC94B', negative: '#FC8181' };
+      el.innerHTML = `
+        <div class="ai-result" style="margin-top:.75rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:.5rem;">
+            <strong>AI Analysis</strong>
+            <span class="badge" style="background:${sentColor[data.overall_sentiment]}20; color:${sentColor[data.overall_sentiment]}">
+              ${data.overall_sentiment}
+            </span>
+          </div>
+          <p style="margin-bottom:.75rem;">${data.summary}</p>
+          ${data.pros.length ? `<div><strong style="color:var(--success);">✓ Pros:</strong> ${data.pros.join(', ')}</div>` : ''}
+          ${data.cons.length ? `<div><strong style="color:var(--danger);">✗ Cons:</strong> ${data.cons.join(', ')}</div>` : ''}
+        </div>`;
+    }
+
+    // ── AI: Recommendations ───────────────────────────────────────────
+    async function getAIRecommendations() {
+      const prefs = document.getElementById('rec-preferences').value.trim();
+      if (!prefs) { showToast('Please describe what you are looking for', 'error'); return; }
+      const budget = document.getElementById('rec-budget').value;
+      const btn = document.getElementById('rec-btn');
+      btn.classList.add('loading'); btn.disabled = true;
+
+      const results = document.getElementById('rec-results');
+      results.innerHTML = '<div class="loader"><div class="spinner"></div> Getting AI recommendations...</div>';
+
+      const data = await fetch(`${API}/ai/recommendations`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ preferences: prefs, budget: budget ? parseFloat(budget) : undefined, buyer_id: currentUser?.id })
+      }).then(r => r.json());
+
+      btn.classList.remove('loading'); btn.disabled = false;
+
+      if (data.error) { results.innerHTML = `<div class="empty-state"><span class="icon">⚠️</span>${data.error}</div>`; return; }
+
+      results.innerHTML = `
+        <div class="ai-panel" style="margin-bottom:1.25rem;">
+          <div class="ai-panel-title">✨ Claude's Recommendation</div>
+          <div class="ai-result">${data.reasoning}</div>
+        </div>
+        <div class="grid grid-3">
+          ${data.products.map(p => productCard(p)).join('')}
+        </div>`;
+    }
+
+    // ── Chat ──────────────────────────────────────────────────────────
+    async function sendChat() {
+      const input = document.getElementById('chat-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = '';
+
+      chatMessages.push({ role: 'user', content: msg });
+      appendChatMsg('user', msg);
+
+      const aiDiv = appendChatMsg('assistant', '');
+      const bubble = aiDiv.querySelector('.chat-bubble');
+      bubble.classList.add('ai-typing');
+
+      let fullText = '';
+      const res = await fetch(`${API}/ai/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: chatMessages })
+      });
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      bubble.classList.remove('ai-typing');
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const text = decoder.decode(value);
+        const lines = text.split('\n').filter(l => l.startsWith('data: '));
+        for (const line of lines) {
+          const data = JSON.parse(line.slice(6));
+          if (data.text) { fullText += data.text; bubble.textContent = fullText; scrollChat(); }
+          if (data.done) chatMessages.push({ role: 'assistant', content: fullText });
+        }
+      }
+    }
+
+    function appendChatMsg(role, text) {
+      const el = document.createElement('div');
+      el.className = `chat-msg ${role}`;
+      el.innerHTML = `<div class="avatar">${role === 'user' ? '👤' : '🤖'}</div><div class="chat-bubble">${text}</div>`;
+      document.getElementById('chat-messages').appendChild(el);
+      scrollChat();
+      return el;
+    }
+    function scrollChat() {
+      const m = document.getElementById('chat-messages');
+      m.scrollTop = m.scrollHeight;
+    }
+
+    // ── Orders ────────────────────────────────────────────────────────
+    async function loadOrders() {
+      if (!currentUser) return;
+      const orders = await fetch(`${API}/orders/${currentUser.id}`).then(r => r.json());
+      const el = document.getElementById('orders-list');
+      if (!orders.length) {
+        el.innerHTML = '<div class="empty-state"><span class="icon">📦</span>No orders yet. Go browse some products!</div>';
+        return;
+      }
+      el.innerHTML = `<div class="card">` + orders.map(o => `
+        <div class="order-row">
+          <span style="font-size:1.5rem;">${o.image_url}</span>
+          <div style="flex:1;">
+            <strong>${o.title}</strong>
+            <div style="color:var(--text-muted); font-size:.8rem;">Sold by ${o.seller_name} · Qty: ${o.quantity}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:700;">$${o.total_price.toFixed(2)}</div>
+            <span class="badge badge-success">${o.status}</span>
+          </div>
+        </div>`).join('') + '</div>';
+    }
+
+    // ── Tabs ──────────────────────────────────────────────────────────
+    function setupTabs() {
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+          tab.classList.add('active');
+          document.getElementById(`tab-${tab.dataset.tab}`).style.display = '';
+          if (tab.dataset.tab === 'orders') loadOrders();
+        });
+      });
+    }
+
+    // ── Toast ──────────────────────────────────────────────────────────
+    function showToast(msg, type = '') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `toast ${type} show`;
+      setTimeout(() => t.className = 'toast', 3000);
+    }
+
+    document.getElementById('search-input').addEventListener('keypress', e => { if (e.key === 'Enter') loadProducts(); });
+    document.getElementById('sort-select').addEventListener('change', loadProducts);
+
+    init();
+  </script>
+</body>
+</html>

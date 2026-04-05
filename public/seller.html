@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Portal — DualSide Marketplace</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <div class="page-header seller-header">
+    <nav class="nav seller-nav">
+      <div class="nav-brand">🏪 Seller Hub</div>
+      <div class="nav-links">
+        <a href="/index.html">Home</a>
+        <a href="/buyer.html">Buyer Portal</a>
+        <span id="user-badge" style="background:rgba(167,139,250,.2); border-radius:20px; padding:.3rem .9rem; font-size:.85rem; color:#a78bfa;"></span>
+      </div>
+    </nav>
+    <div class="page-title">
+      <h1>🏪 Seller Dashboard</h1>
+      <p>Manage your listings and grow your business with AI-powered tools</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom:3rem;">
+    <!-- Login -->
+    <div id="login-section" class="card" style="margin-bottom:1.5rem;">
+      <div class="card-body">
+        <h3 style="margin-bottom:.75rem;">👋 Select your seller account</h3>
+        <div id="seller-list" style="display:flex; gap:.75rem; flex-wrap:wrap;"></div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div id="stats-section" style="display:none; margin-bottom:1.5rem;">
+      <div class="grid cols-3" style="gap:1rem;">
+        <div class="card stat-card">
+          <div class="stat-value" id="stat-revenue">$0</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-value" id="stat-orders">0</div>
+          <div class="stat-label">Total Orders</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-value" id="stat-rating">—</div>
+          <div class="stat-label">Avg Rating</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" data-tab="listings">📋 My Listings</div>
+      <div class="tab" data-tab="new-product">➕ New Listing</div>
+      <div class="tab" data-tab="ai-tools">🤖 AI Tools</div>
+      <div class="tab" data-tab="orders">📦 Recent Orders</div>
+    </div>
+
+    <!-- Tab: Listings -->
+    <div id="tab-listings" class="tab-content">
+      <div id="listings-content">
+        <div class="empty-state"><span class="icon">🏪</span>Select a seller account to view listings</div>
+      </div>
+    </div>
+
+    <!-- Tab: New Product -->
+    <div id="tab-new-product" class="tab-content" style="display:none;">
+      <div class="card">
+        <div class="card-body">
+          <h3 style="margin-bottom:1.25rem;">➕ Add New Product Listing</h3>
+          <div class="grid cols-2" style="gap:1rem;">
+            <div>
+              <div class="form-group">
+                <label class="form-label">Product Title *</label>
+                <input id="np-title" class="form-control" placeholder="e.g. Wireless Bluetooth Headphones" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category *</label>
+                <select id="np-category" class="form-control">
+                  <option value="">Select category...</option>
+                  <option>Electronics</option><option>Home & Kitchen</option><option>Garden</option>
+                  <option>Plants</option><option>Home Decor</option><option>Stationery</option>
+                  <option>Clothing</option><option>Sports</option><option>Books</option><option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Price ($) *</label>
+                <input id="np-price" type="number" step="0.01" class="form-control" placeholder="29.99" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Stock Quantity *</label>
+                <input id="np-stock" type="number" class="form-control" placeholder="10" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Emoji / Icon</label>
+                <input id="np-emoji" class="form-control" placeholder="📦 (emoji for product image)" />
+              </div>
+            </div>
+            <div>
+              <div class="form-group">
+                <label class="form-label">Description *</label>
+                <textarea id="np-description" class="form-control" rows="5" placeholder="Describe your product..."></textarea>
+              </div>
+              <!-- AI Description Helper -->
+              <div class="ai-panel">
+                <div class="ai-panel-title">✨ Generate Description with AI</div>
+                <div class="form-group" style="margin-bottom:.5rem;">
+                  <input id="ai-features" class="form-control" placeholder="Key features (e.g. 30hr battery, noise cancelling)" />
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="generateDescription()">Generate with Claude</button>
+                <div id="ai-desc-result" style="display:none;" class="ai-result"></div>
+                <button id="use-desc-btn" style="display:none; margin-top:.5rem;" class="btn btn-success btn-sm" onclick="useGeneratedDescription()">
+                  ✓ Use This Description
+                </button>
+              </div>
+            </div>
+          </div>
+          <hr class="divider" />
+          <div style="display:flex; gap:.75rem; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-primary" onclick="createProduct()">📋 Create Listing</button>
+            <button class="btn btn-secondary" onclick="clearNewProductForm()">Clear Form</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: AI Tools -->
+    <div id="tab-ai-tools" class="tab-content" style="display:none;">
+      <div class="grid cols-2" style="gap:1.5rem;">
+
+        <!-- Pricing Optimizer -->
+        <div class="card">
+          <div class="card-body">
+            <h3 style="margin-bottom:1rem;">💰 AI Pricing Optimizer</h3>
+            <p style="font-size:.85rem; color:var(--text-muted); margin-bottom:1rem;">
+              Get AI-powered pricing recommendations based on your product details.
+            </p>
+            <div class="form-group">
+              <label class="form-label">Product Title</label>
+              <input id="price-title" class="form-control" placeholder="e.g. Handmade Leather Wallet" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <input id="price-category" class="form-control" placeholder="e.g. Accessories" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Description</label>
+              <textarea id="price-description" class="form-control" rows="2" placeholder="Brief product description..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Your Cost Price ($) <span style="font-weight:400; color:var(--text-muted);">(optional)</span></label>
+              <input id="price-cost" type="number" class="form-control" placeholder="e.g. 15.00" />
+            </div>
+            <button id="price-btn" class="btn btn-primary btn-block" onclick="getPricingSuggestion()">💰 Get Pricing Suggestion</button>
+            <div id="price-result" style="margin-top:1rem;"></div>
+          </div>
+        </div>
+
+        <!-- Tag Generator -->
+        <div class="card">
+          <div class="card-body">
+            <h3 style="margin-bottom:1rem;">🏷️ AI Tag Generator</h3>
+            <p style="font-size:.85rem; color:var(--text-muted); margin-bottom:1rem;">
+              Generate SEO-optimized tags to help buyers discover your products.
+            </p>
+            <div class="form-group">
+              <label class="form-label">Product Title</label>
+              <input id="tag-title" class="form-control" placeholder="e.g. Premium Bonsai Starter Kit" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <input id="tag-category" class="form-control" placeholder="e.g. Garden" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Description</label>
+              <textarea id="tag-description" class="form-control" rows="2" placeholder="Product description..."></textarea>
+            </div>
+            <button id="tag-btn" class="btn btn-primary btn-block" onclick="generateTagsAI()">🏷️ Generate Tags</button>
+            <div id="tag-result" style="margin-top:1rem;"></div>
+          </div>
+        </div>
+
+        <!-- Business Insights -->
+        <div class="card" style="grid-column:1/-1;">
+          <div class="card-body">
+            <h3 style="margin-bottom:1rem;">📈 AI Business Insights</h3>
+            <p style="font-size:.85rem; color:var(--text-muted); margin-bottom:1rem;">
+              Get Claude's analysis of your shop performance and actionable recommendations.
+            </p>
+            <button id="insights-btn" class="btn btn-primary" onclick="getInsights()">📈 Generate Insights</button>
+            <div id="insights-result" style="margin-top:1rem;"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tab: Orders -->
+    <div id="tab-orders" class="tab-content" style="display:none;">
+      <div id="orders-content">
+        <div class="empty-state"><span class="icon">📦</span>Select a seller account to view orders</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Product Modal -->
+  <div id="edit-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>✏️ Edit Product</h3>
+        <button class="modal-close" onclick="closeEditModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id" />
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input id="edit-title" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea id="edit-description" class="form-control" rows="3"></textarea>
+        </div>
+        <div class="grid cols-2" style="gap:1rem;">
+          <div class="form-group">
+            <label class="form-label">Price ($)</label>
+            <input id="edit-price" type="number" step="0.01" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stock</label>
+            <input id="edit-stock" type="number" class="form-control" />
+          </div>
+        </div>
+        <div style="display:flex; gap:.75rem;">
+          <button class="btn btn-primary" onclick="saveEdit()">Save Changes</button>
+          <button class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API = '/api/seller';
+    let currentSeller = null;
+    let generatedDescription = '';
+
+    // ── Init ──────────────────────────────────────────────────────────
+    async function init() {
+      await loadSellers();
+      setupTabs();
+    }
+
+    // ── Auth ──────────────────────────────────────────────────────────
+    async function loadSellers() {
+      const sellers = await fetch(`${API}/users`).then(r => r.json());
+      const el = document.getElementById('seller-list');
+      el.innerHTML = sellers.map(s => `
+        <button class="btn btn-outline btn-sm" onclick='selectSeller(${JSON.stringify(s).replace(/'/g,"&#39;")})'>
+          ${s.avatar} ${s.name}
+        </button>`).join('');
+    }
+
+    async function selectSeller(seller) {
+      currentSeller = seller;
+      document.getElementById('user-badge').textContent = `${seller.avatar} ${seller.name}`;
+      document.getElementById('login-section').style.display = 'none';
+      document.getElementById('stats-section').style.display = '';
+      await loadDashboard();
+      await loadListings();
+      showToast(`Welcome, ${seller.name}!`, 'success');
+    }
+
+    // ── Dashboard ─────────────────────────────────────────────────────
+    async function loadDashboard() {
+      if (!currentSeller) return;
+      const data = await fetch(`${API}/${currentSeller.id}/dashboard`).then(r => r.json());
+      document.getElementById('stat-revenue').textContent = `$${data.stats.total_revenue.toFixed(0)}`;
+      document.getElementById('stat-orders').textContent = data.stats.total_orders;
+      document.getElementById('stat-rating').textContent = data.stats.avg_rating ? data.stats.avg_rating.toFixed(1) : '—';
+    }
+
+    // ── Listings ──────────────────────────────────────────────────────
+    async function loadListings() {
+      if (!currentSeller) return;
+      const products = await fetch(`${API}/${currentSeller.id}/products`).then(r => r.json());
+      const el = document.getElementById('listings-content');
+      if (!products.length) {
+        el.innerHTML = '<div class="empty-state"><span class="icon">📋</span>No listings yet. Add your first product!</div>';
+        return;
+      }
+      el.innerHTML = `
+        <div class="card">
+          <div style="padding:.75rem 1.25rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+            <strong>${products.length} Products</strong>
+            <button class="btn btn-primary btn-sm" onclick="switchTab('new-product')">➕ Add New</button>
+          </div>
+          ${products.map(p => productRow(p)).join('')}
+        </div>`;
+    }
+
+    function productRow(p) {
+      const stockClass = p.stock === 0 ? 'badge-danger' : p.stock < 5 ? 'badge-warning' : 'badge-success';
+      return `
+        <div class="product-row">
+          <span style="font-size:1.8rem;">${p.image_url}</span>
+          <div style="flex:1; min-width:0;">
+            <div style="font-weight:600; font-size:.93rem;">${p.title}</div>
+            <div style="font-size:.8rem; color:var(--text-muted);">${p.category} · $${p.price.toFixed(2)} · ⭐${p.rating} · ${p.order_count} orders</div>
+          </div>
+          <div style="text-align:right; white-space:nowrap;">
+            <span class="badge ${stockClass}" style="margin-bottom:.25rem; display:block;">${p.stock} in stock</span>
+            <span style="font-size:.8rem; color:var(--success);">+$${parseFloat(p.revenue||0).toFixed(0)}</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:.3rem;">
+            <button class="btn btn-secondary btn-sm" onclick='openEdit(${JSON.stringify(p).replace(/'/g,"&#39;")})'>✏️</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}', '${p.title.replace(/'/g,"\\'")}')">🗑</button>
+          </div>
+        </div>`;
+    }
+
+    // ── Create Product ────────────────────────────────────────────────
+    async function createProduct() {
+      if (!currentSeller) { showToast('Select a seller account first', 'error'); return; }
+      const title = document.getElementById('np-title').value.trim();
+      const category = document.getElementById('np-category').value;
+      const description = document.getElementById('np-description').value.trim();
+      const price = parseFloat(document.getElementById('np-price').value);
+      const stock = parseInt(document.getElementById('np-stock').value);
+      const emoji = document.getElementById('np-emoji').value.trim() || '📦';
+
+      if (!title || !category || !description || !price || !stock) {
+        showToast('Please fill all required fields', 'error'); return;
+      }
+
+      const res = await fetch(`${API}/products`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ seller_id: currentSeller.id, title, category, description, price, stock, image_url: emoji })
+      }).then(r => r.json());
+
+      if (res.success) {
+        showToast('Product listed successfully!', 'success');
+        clearNewProductForm();
+        await loadListings();
+        await loadDashboard();
+        switchTab('listings');
+      } else {
+        showToast(res.error || 'Failed to create listing', 'error');
+      }
+    }
+
+    function clearNewProductForm() {
+      ['np-title','np-category','np-description','np-price','np-stock','np-emoji','ai-features'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('ai-desc-result').style.display = 'none';
+      document.getElementById('use-desc-btn').style.display = 'none';
+      generatedDescription = '';
+    }
+
+    // ── Edit Product ──────────────────────────────────────────────────
+    function openEdit(product) {
+      document.getElementById('edit-id').value = product.id;
+      document.getElementById('edit-title').value = product.title;
+      document.getElementById('edit-description').value = product.description;
+      document.getElementById('edit-price').value = product.price;
+      document.getElementById('edit-stock').value = product.stock;
+      document.getElementById('edit-modal').classList.add('open');
+    }
+    function closeEditModal() { document.getElementById('edit-modal').classList.remove('open'); }
+    document.getElementById('edit-modal').addEventListener('click', e => {
+      if (e.target.id === 'edit-modal') closeEditModal();
+    });
+
+    async function saveEdit() {
+      const id = document.getElementById('edit-id').value;
+      const res = await fetch(`${API}/products/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: document.getElementById('edit-title').value,
+          description: document.getElementById('edit-description').value,
+          price: parseFloat(document.getElementById('edit-price').value),
+          stock: parseInt(document.getElementById('edit-stock').value),
+        })
+      }).then(r => r.json());
+      if (res.success) {
+        showToast('Product updated!', 'success');
+        closeEditModal();
+        loadListings();
+        loadDashboard();
+      }
+    }
+
+    async function deleteProduct(id, title) {
+      if (!confirm(`Delete "${title}"?`)) return;
+      await fetch(`${API}/products/${id}`, { method: 'DELETE' });
+      showToast('Product deleted', 'success');
+      loadListings();
+      loadDashboard();
+    }
+
+    // ── AI: Generate Description ──────────────────────────────────────
+    async function generateDescription() {
+      const title = document.getElementById('np-title').value.trim();
+      const category = document.getElementById('np-category').value;
+      const features = document.getElementById('ai-features').value.trim();
+      if (!title || !features) { showToast('Enter a product title and key features first', 'error'); return; }
+
+      const resultEl = document.getElementById('ai-desc-result');
+      resultEl.style.display = 'block';
+      resultEl.textContent = 'Generating with Claude...';
+      resultEl.classList.add('ai-typing');
+      document.getElementById('use-desc-btn').style.display = 'none';
+
+      const res = await fetch(`${API}/ai/description`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, category: category || 'General', keyFeatures: features })
+      }).then(r => r.json());
+
+      resultEl.classList.remove('ai-typing');
+      if (res.description) {
+        generatedDescription = res.description;
+        resultEl.textContent = res.description;
+        document.getElementById('use-desc-btn').style.display = '';
+      } else {
+        resultEl.textContent = res.error || 'Failed to generate description.';
+      }
+    }
+
+    function useGeneratedDescription() {
+      document.getElementById('np-description').value = generatedDescription;
+      document.getElementById('ai-desc-result').style.display = 'none';
+      document.getElementById('use-desc-btn').style.display = 'none';
+      showToast('Description applied!', 'success');
+    }
+
+    // ── AI: Pricing ───────────────────────────────────────────────────
+    async function getPricingSuggestion() {
+      const title = document.getElementById('price-title').value.trim();
+      const category = document.getElementById('price-category').value.trim();
+      const description = document.getElementById('price-description').value.trim();
+      if (!title || !category || !description) { showToast('Fill in title, category and description', 'error'); return; }
+
+      const btn = document.getElementById('price-btn');
+      btn.classList.add('loading'); btn.disabled = true;
+      const resultEl = document.getElementById('price-result');
+      resultEl.innerHTML = '<div class="loader"><div class="spinner"></div> Analyzing market...</div>';
+
+      const costPrice = parseFloat(document.getElementById('price-cost').value) || undefined;
+      const res = await fetch(`${API}/ai/pricing`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, category, description, costPrice })
+      }).then(r => r.json());
+
+      btn.classList.remove('loading'); btn.disabled = false;
+
+      if (res.suggested_price) {
+        resultEl.innerHTML = `
+          <div class="ai-result">
+            <div class="grid cols-3" style="gap:1rem; text-align:center; margin-bottom:.75rem;">
+              <div><div style="font-size:.75rem; color:var(--text-muted);">Min Price</div><div style="font-weight:700; color:var(--text);">$${res.min_price.toFixed(2)}</div></div>
+              <div><div style="font-size:.75rem; color:var(--text-muted);">Suggested</div><div style="font-size:1.4rem; font-weight:700; color:var(--primary);">$${res.suggested_price.toFixed(2)}</div></div>
+              <div><div style="font-size:.75rem; color:var(--text-muted);">Max Price</div><div style="font-weight:700; color:var(--text);">$${res.max_price.toFixed(2)}</div></div>
+            </div>
+            <p style="font-size:.88rem; color:var(--text-muted);">${res.reasoning}</p>
+          </div>`;
+      } else {
+        resultEl.innerHTML = `<div class="ai-result" style="color:var(--danger);">${res.error || 'Unable to generate pricing.'}</div>`;
+      }
+    }
+
+    // ── AI: Tags ──────────────────────────────────────────────────────
+    async function generateTagsAI() {
+      const title = document.getElementById('tag-title').value.trim();
+      const category = document.getElementById('tag-category').value.trim();
+      const description = document.getElementById('tag-description').value.trim();
+      if (!title || !category || !description) { showToast('Fill in all fields', 'error'); return; }
+
+      const btn = document.getElementById('tag-btn');
+      btn.classList.add('loading'); btn.disabled = true;
+      const resultEl = document.getElementById('tag-result');
+      resultEl.innerHTML = '<div class="loader"><div class="spinner"></div> Generating tags...</div>';
+
+      const res = await fetch(`${API}/ai/tags`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, category, description })
+      }).then(r => r.json());
+
+      btn.classList.remove('loading'); btn.disabled = false;
+
+      if (res.tags?.length) {
+        resultEl.innerHTML = `<div class="ai-result">${res.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>`;
+      } else {
+        resultEl.innerHTML = `<div class="ai-result" style="color:var(--danger);">${res.error || 'Unable to generate tags.'}</div>`;
+      }
+    }
+
+    // ── AI: Insights ──────────────────────────────────────────────────
+    async function getInsights() {
+      if (!currentSeller) { showToast('Select a seller account first', 'error'); return; }
+      const btn = document.getElementById('insights-btn');
+      btn.classList.add('loading'); btn.disabled = true;
+      const resultEl = document.getElementById('insights-result');
+      resultEl.innerHTML = '<div class="loader"><div class="spinner"></div> Claude is analyzing your business...</div>';
+
+      const res = await fetch(`${API}/ai/insights`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ seller_id: currentSeller.id })
+      }).then(r => r.json());
+
+      btn.classList.remove('loading'); btn.disabled = false;
+
+      if (res.insights) {
+        const html = res.insights
+          .split('\n')
+          .filter(l => l.trim())
+          .map(l => `<p style="margin-bottom:.5rem;">${l.replace(/^•\s*/, '<strong>• </strong>')}</p>`)
+          .join('');
+        resultEl.innerHTML = `<div class="ai-result">${html}</div>`;
+      } else {
+        resultEl.innerHTML = `<div class="ai-result" style="color:var(--danger);">${res.error || 'Unable to generate insights.'}</div>`;
+      }
+    }
+
+    // ── Orders ────────────────────────────────────────────────────────
+    async function loadOrders() {
+      if (!currentSeller) return;
+      const data = await fetch(`${API}/${currentSeller.id}/dashboard`).then(r => r.json());
+      const el = document.getElementById('orders-content');
+      if (!data.recentOrders.length) {
+        el.innerHTML = '<div class="empty-state"><span class="icon">📦</span>No orders yet</div>';
+        return;
+      }
+      el.innerHTML = `
+        <div class="card">
+          <div style="padding:.75rem 1.25rem; border-bottom:1px solid var(--border);"><strong>Recent Orders</strong></div>
+          ${data.recentOrders.map(o => `
+            <div class="order-row">
+              <span style="font-size:1.5rem;">${o.image_url}</span>
+              <div style="flex:1;">
+                <strong style="font-size:.9rem;">${o.product_title}</strong>
+                <div style="color:var(--text-muted); font-size:.8rem;">Buyer: ${o.buyer_name} · Qty: ${o.quantity}</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-weight:700; color:var(--success);">+$${o.total_price.toFixed(2)}</div>
+                <span class="badge badge-success">${o.status}</span>
+              </div>
+            </div>`).join('')}
+        </div>
+        ${data.lowStock.length ? `
+          <div class="card" style="margin-top:1rem; border-left:4px solid var(--warning);">
+            <div class="card-body">
+              <h4 style="color:var(--warning); margin-bottom:.75rem;">⚠️ Low Stock Alert</h4>
+              ${data.lowStock.map(p => `
+                <div style="display:flex; justify-content:space-between; padding:.4rem 0; border-bottom:1px solid var(--border);">
+                  <span>${p.title}</span>
+                  <span class="badge badge-warning">${p.stock} left</span>
+                </div>`).join('')}
+            </div>
+          </div>` : ''}`;
+    }
+
+    // ── Tabs ──────────────────────────────────────────────────────────
+    function setupTabs() {
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+      });
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+      document.getElementById(`tab-${tabName}`).style.display = '';
+      if (tabName === 'orders') loadOrders();
+    }
+
+    // ── Toast ──────────────────────────────────────────────────────────
+    function showToast(msg, type = '') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = `toast ${type} show`;
+      setTimeout(() => t.className = 'toast', 3000);
+    }
+
+    init();
+  </script>
+</body>
+</html>
