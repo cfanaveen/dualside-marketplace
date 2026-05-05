@@ -1,0 +1,282 @@
+{
+  "_comment": "Construction vertical taxonomy for North India. Prices are 2026 INR estimates and should be reviewed periodically. unit values: per_hour, per_day, per_kg, per_bag, per_piece, per_sqft, per_running_ft, per_ton, per_litre, lump_sum.",
+  "version": "1.0.0",
+  "vertical": "construction_north_india",
+  "categories": [
+    {
+      "id": "foundation_earthwork",
+      "name": "Foundation & Earthwork",
+      "icon": "shovel",
+      "subcategories": [
+        { "id": "jcb_rental", "name": "JCB / Excavator Rental", "unit": "per_hour", "typical_price_range_inr": [800, 1500], "service_or_product": "service", "aliases": ["JCB", "earth mover", "excavator"] },
+        { "id": "soil_testing", "name": "Soil Testing", "unit": "lump_sum", "typical_price_range_inr": [8000, 25000], "service_or_product": "service", "aliases": ["mitti test", "geotech"] },
+        { "id": "piling", "name": "Piling Services", "unit": "per_running_ft", "typical_price_range_inr": [1200, 3500], "service_or_product": "service", "aliases": ["pile foundation"] },
+        { "id": "dewatering", "name": "Dewatering", "unit": "per_day", "typical_price_range_inr": [3500, 12000], "service_or_product": "service", "aliases": ["pani nikalna", "sump pump rental"] },
+        { "id": "demolition", "name": "Demolition", "unit": "per_sqft", "typical_price_range_inr": [40, 120], "service_or_product": "service", "aliases": ["todna", "breaking"] }
+      ]
+    },
+    {
+      "id": "structural_materials",
+      "name": "Structural Materials",
+      "icon": "wall",
+      "subcategories": [
+        { "id": "cement_opc", "name": "Cement (OPC 53)", "unit": "per_bag", "typical_price_range_inr": [380, 460], "service_or_product": "product", "aliases": ["UltraTech", "Ambuja", "ACC", "Shree"] },
+        { "id": "cement_ppc", "name": "Cement (PPC)", "unit": "per_bag", "typical_price_range_inr": [340, 420], "service_or_product": "product", "aliases": ["pozzolana"] },
+        { "id": "tmt_rebar", "name": "TMT Bars / Rebar", "unit": "per_kg", "typical_price_range_inr": [62, 78], "service_or_product": "product", "aliases": ["saria", "sariya", "Tata Tiscon", "JSW", "Kamdhenu"] },
+        { "id": "aggregate_20mm", "name": "Aggregate (20mm)", "unit": "per_ton", "typical_price_range_inr": [950, 1400], "service_or_product": "product", "aliases": ["bajri", "kapchi"] },
+        { "id": "aggregate_40mm", "name": "Aggregate (40mm)", "unit": "per_ton", "typical_price_range_inr": [900, 1300], "service_or_product": "product", "aliases": ["bada bajri"] },
+        { "id": "river_sand", "name": "River Sand", "unit": "per_ton", "typical_price_range_inr": [1100, 1800], "service_or_product": "product", "aliases": ["badarpur", "rait"] },
+        { "id": "bricks_red", "name": "Red Bricks", "unit": "per_piece", "typical_price_range_inr": [8, 14], "service_or_product": "product", "aliases": ["lal eent", "First class brick"] },
+        { "id": "bricks_flyash", "name": "Fly Ash Bricks", "unit": "per_piece", "typical_price_range_inr": [6, 11], "service_or_product": "product", "aliases": ["fly ash"] },
+        { "id": "bricks_aac", "name": "AAC Blocks", "unit": "per_piece", "typical_price_range_inr": [55, 95], "service_or_product": "product", "aliases": ["lightweight block", "Magicrete", "Birla Aerocon"] },
+        { "id": "ready_mix_concrete", "name": "Ready-Mix Concrete (RMC)", "unit": "per_ton", "typical_price_range_inr": [4500, 6500], "service_or_product": "product", "aliases": ["RMC", "M20", "M25"] }
+      ]
+    },
+    {
+      "id": "equipment_rental",
+      "name": "Construction Equipment Rental",
+      "icon": "tool",
+      "subcategories": [
+        { "id": "concrete_mixer", "name": "Concrete Mixer", "unit": "per_day", "typical_price_range_inr": [400, 900], "service_or_product": "service", "aliases": ["mixie"] },
+        { "id": "vibrator", "name": "Concrete Vibrator", "unit": "per_day", "typical_price_range_inr": [250, 600], "service_or_product": "service", "aliases": [] },
+        { "id": "scaffolding", "name": "Scaffolding", "unit": "per_day", "typical_price_range_inr": [15, 45], "service_or_product": "service", "aliases": ["bamboo scaffold", "steel scaffold"] },
+        { "id": "shuttering", "name": "Shuttering Plates", "unit": "per_day", "typical_price_range_inr": [12, 28], "service_or_product": "service", "aliases": ["centering"] },
+        { "id": "props", "name": "Props / Acro Jacks", "unit": "per_day", "typical_price_range_inr": [8, 18], "service_or_product": "service", "aliases": [] },
+        { "id": "wheelbarrow", "name": "Wheelbarrow", "unit": "per_day", "typical_price_range_inr": [40, 90], "service_or_product": "service", "aliases": ["thela"] }
+      ]
+    },
+    {
+      "id": "plumbing_sanitary",
+      "name": "Plumbing & Sanitary",
+      "icon": "droplet",
+      "subcategories": [
+        { "id": "cpvc_pipes", "name": "CPVC Pipes & Fittings", "unit": "per_running_ft", "typical_price_range_inr": [80, 220], "service_or_product": "product", "aliases": ["Astral", "Supreme", "Ashirvad"] },
+        { "id": "pvc_pipes", "name": "PVC Pipes", "unit": "per_running_ft", "typical_price_range_inr": [40, 140], "service_or_product": "product", "aliases": [] },
+        { "id": "upvc_pipes", "name": "UPVC Pipes", "unit": "per_running_ft", "typical_price_range_inr": [60, 180], "service_or_product": "product", "aliases": [] },
+        { "id": "gi_pipes", "name": "GI Pipes", "unit": "per_running_ft", "typical_price_range_inr": [80, 200], "service_or_product": "product", "aliases": [] },
+        { "id": "water_tanks", "name": "Water Tanks", "unit": "per_piece", "typical_price_range_inr": [5500, 28000], "service_or_product": "product", "aliases": ["Sintex", "RC Plasto"] },
+        { "id": "sanitaryware", "name": "Sanitaryware (WC, Basin)", "unit": "per_piece", "typical_price_range_inr": [3500, 35000], "service_or_product": "product", "aliases": ["Cera", "Hindware", "Jaquar", "Kohler"] },
+        { "id": "bathroom_fittings", "name": "Bathroom Fittings (Taps, Showers)", "unit": "per_piece", "typical_price_range_inr": [800, 18000], "service_or_product": "product", "aliases": ["Jaquar", "Kohler", "Hindware"] },
+        { "id": "geyser", "name": "Geyser / Water Heater", "unit": "per_piece", "typical_price_range_inr": [4500, 22000], "service_or_product": "product", "aliases": ["AO Smith", "Bajaj", "Havells"] },
+        { "id": "ro_system", "name": "RO Water Purifier", "unit": "per_piece", "typical_price_range_inr": [8000, 32000], "service_or_product": "product", "aliases": ["Kent", "Aquaguard", "Pureit"] }
+      ]
+    },
+    {
+      "id": "electrical",
+      "name": "Electrical",
+      "icon": "zap",
+      "subcategories": [
+        { "id": "wires_cables", "name": "Wires & Cables", "unit": "per_running_ft", "typical_price_range_inr": [12, 95], "service_or_product": "product", "aliases": ["Polycab", "Havells", "Finolex", "RR Kabel"] },
+        { "id": "switches_sockets", "name": "Switches & Sockets", "unit": "per_piece", "typical_price_range_inr": [80, 1200], "service_or_product": "product", "aliases": ["Anchor", "Legrand", "GM", "Schneider"] },
+        { "id": "mcb_db", "name": "MCB / Distribution Box", "unit": "per_piece", "typical_price_range_inr": [180, 3500], "service_or_product": "product", "aliases": ["Havells", "L&T", "Schneider"] },
+        { "id": "conduit", "name": "Conduit Pipes", "unit": "per_running_ft", "typical_price_range_inr": [18, 55], "service_or_product": "product", "aliases": ["PVC conduit"] },
+        { "id": "ceiling_fan", "name": "Ceiling Fans", "unit": "per_piece", "typical_price_range_inr": [1800, 9500], "service_or_product": "product", "aliases": ["Crompton", "Havells", "Orient", "Atomberg"] },
+        { "id": "exhaust_fan", "name": "Exhaust Fans", "unit": "per_piece", "typical_price_range_inr": [900, 3800], "service_or_product": "product", "aliases": [] },
+        { "id": "led_lights", "name": "LED Lights / Panels", "unit": "per_piece", "typical_price_range_inr": [180, 4500], "service_or_product": "product", "aliases": ["Philips", "Wipro", "Syska"] },
+        { "id": "chandelier", "name": "Chandeliers", "unit": "per_piece", "typical_price_range_inr": [3500, 95000], "service_or_product": "product", "aliases": [] },
+        { "id": "inverter", "name": "Inverter", "unit": "per_piece", "typical_price_range_inr": [6500, 38000], "service_or_product": "product", "aliases": ["Luminous", "Microtek", "Su-Kam"] },
+        { "id": "stabilizer", "name": "Voltage Stabilizer", "unit": "per_piece", "typical_price_range_inr": [1800, 8500], "service_or_product": "product", "aliases": [] }
+      ]
+    },
+    {
+      "id": "borewell_water",
+      "name": "Borewell & Water Systems",
+      "icon": "droplet",
+      "subcategories": [
+        { "id": "borewell_drilling", "name": "Borewell Drilling", "unit": "per_running_ft", "typical_price_range_inr": [120, 280], "service_or_product": "service", "aliases": ["boring"] },
+        { "id": "submersible_pump", "name": "Submersible Motor / Pump", "unit": "per_piece", "typical_price_range_inr": [12000, 65000], "service_or_product": "product", "aliases": ["Crompton", "Kirloskar", "CRI", "V-Guard"] },
+        { "id": "overhead_tank", "name": "Overhead Tank Setup", "unit": "lump_sum", "typical_price_range_inr": [18000, 95000], "service_or_product": "service", "aliases": ["paani ki tanki"] },
+        { "id": "water_purification", "name": "Water Purification System", "unit": "lump_sum", "typical_price_range_inr": [25000, 180000], "service_or_product": "service", "aliases": ["softener"] }
+      ]
+    },
+    {
+      "id": "doors_windows_glass",
+      "name": "Doors, Windows & Glass",
+      "icon": "square",
+      "subcategories": [
+        { "id": "wooden_door", "name": "Wooden Doors", "unit": "per_piece", "typical_price_range_inr": [8500, 65000], "service_or_product": "product", "aliases": ["sagwan", "teak"] },
+        { "id": "flush_door", "name": "Flush Doors", "unit": "per_piece", "typical_price_range_inr": [3500, 12000], "service_or_product": "product", "aliases": [] },
+        { "id": "fiber_door", "name": "Fiber / WPC Doors", "unit": "per_piece", "typical_price_range_inr": [4500, 18000], "service_or_product": "product", "aliases": ["Sintex"] },
+        { "id": "aluminium_window", "name": "Aluminium Windows", "unit": "per_sqft", "typical_price_range_inr": [350, 850], "service_or_product": "product", "aliases": [] },
+        { "id": "upvc_window", "name": "UPVC Windows", "unit": "per_sqft", "typical_price_range_inr": [550, 1400], "service_or_product": "product", "aliases": ["Fenesta", "Aluplast"] },
+        { "id": "toughened_glass", "name": "Toughened Glass", "unit": "per_sqft", "typical_price_range_inr": [180, 550], "service_or_product": "product", "aliases": [] },
+        { "id": "grills", "name": "Window Grills", "unit": "per_sqft", "typical_price_range_inr": [180, 480], "service_or_product": "product", "aliases": ["jaali"] },
+        { "id": "mosquito_net", "name": "Mosquito Net (Mesh)", "unit": "per_sqft", "typical_price_range_inr": [85, 220], "service_or_product": "product", "aliases": [] }
+      ]
+    },
+    {
+      "id": "wall_finishing",
+      "name": "Wall Finishing",
+      "icon": "paintbrush",
+      "subcategories": [
+        { "id": "plaster_gypsum", "name": "Gypsum Plaster", "unit": "per_sqft", "typical_price_range_inr": [22, 38], "service_or_product": "service", "aliases": ["POP", "Saint-Gobain Gyproc"] },
+        { "id": "putty", "name": "Wall Putty", "unit": "per_kg", "typical_price_range_inr": [22, 38], "service_or_product": "product", "aliases": ["JK White", "Birla", "Asian Paints"] },
+        { "id": "primer", "name": "Primer", "unit": "per_litre", "typical_price_range_inr": [180, 320], "service_or_product": "product", "aliases": [] },
+        { "id": "paint_interior", "name": "Interior Paint", "unit": "per_litre", "typical_price_range_inr": [220, 850], "service_or_product": "product", "aliases": ["Asian Paints Royale", "Berger Silk", "Dulux Velvet", "Nerolac"] },
+        { "id": "paint_exterior", "name": "Exterior Paint", "unit": "per_litre", "typical_price_range_inr": [280, 1100], "service_or_product": "product", "aliases": ["Apex", "Weathercoat"] },
+        { "id": "texture_wallpaper", "name": "Texture / Wallpaper", "unit": "per_sqft", "typical_price_range_inr": [55, 350], "service_or_product": "both", "aliases": [] },
+        { "id": "false_ceiling", "name": "False Ceiling", "unit": "per_sqft", "typical_price_range_inr": [85, 220], "service_or_product": "service", "aliases": ["gypsum ceiling", "PVC ceiling", "grid ceiling"] }
+      ]
+    },
+    {
+      "id": "flooring",
+      "name": "Flooring",
+      "icon": "grid",
+      "subcategories": [
+        { "id": "vitrified_tiles", "name": "Vitrified Tiles", "unit": "per_sqft", "typical_price_range_inr": [38, 180], "service_or_product": "product", "aliases": ["Kajaria", "Somany", "Orient Bell", "Nitco"] },
+        { "id": "ceramic_tiles", "name": "Ceramic Tiles", "unit": "per_sqft", "typical_price_range_inr": [25, 95], "service_or_product": "product", "aliases": [] },
+        { "id": "italian_marble", "name": "Italian Marble", "unit": "per_sqft", "typical_price_range_inr": [350, 1800], "service_or_product": "product", "aliases": ["Statuario", "Carrara", "Botticino"] },
+        { "id": "indian_marble", "name": "Indian Marble", "unit": "per_sqft", "typical_price_range_inr": [85, 380], "service_or_product": "product", "aliases": ["Makrana", "Ambaji", "Onyx"] },
+        { "id": "granite", "name": "Granite", "unit": "per_sqft", "typical_price_range_inr": [85, 320], "service_or_product": "product", "aliases": ["Black Galaxy", "Tan Brown"] },
+        { "id": "wooden_flooring", "name": "Wooden Flooring", "unit": "per_sqft", "typical_price_range_inr": [120, 480], "service_or_product": "product", "aliases": ["Pergo"] },
+        { "id": "vinyl_flooring", "name": "Vinyl Flooring", "unit": "per_sqft", "typical_price_range_inr": [55, 180], "service_or_product": "product", "aliases": ["LVT", "SPC"] },
+        { "id": "epoxy_flooring", "name": "Epoxy Flooring", "unit": "per_sqft", "typical_price_range_inr": [85, 220], "service_or_product": "service", "aliases": [] }
+      ]
+    },
+    {
+      "id": "waterproofing",
+      "name": "Waterproofing",
+      "icon": "umbrella",
+      "subcategories": [
+        { "id": "terrace_waterproofing", "name": "Terrace Waterproofing", "unit": "per_sqft", "typical_price_range_inr": [35, 120], "service_or_product": "service", "aliases": [] },
+        { "id": "bathroom_waterproofing", "name": "Bathroom Waterproofing", "unit": "lump_sum", "typical_price_range_inr": [8000, 35000], "service_or_product": "service", "aliases": [] },
+        { "id": "basement_waterproofing", "name": "Basement Waterproofing", "unit": "per_sqft", "typical_price_range_inr": [55, 180], "service_or_product": "service", "aliases": [] },
+        { "id": "chemical_waterproofing", "name": "Chemical Waterproofing Materials", "unit": "per_kg", "typical_price_range_inr": [180, 850], "service_or_product": "product", "aliases": ["Dr. Fixit", "Pidilite", "Sika", "Fosroc"] }
+      ]
+    },
+    {
+      "id": "carpentry_woodwork",
+      "name": "Carpentry & Woodwork",
+      "icon": "axe",
+      "subcategories": [
+        { "id": "plywood", "name": "Plywood", "unit": "per_sqft", "typical_price_range_inr": [55, 220], "service_or_product": "product", "aliases": ["Century", "Greenply", "Kitply"] },
+        { "id": "mdf", "name": "MDF Board", "unit": "per_sqft", "typical_price_range_inr": [40, 120], "service_or_product": "product", "aliases": [] },
+        { "id": "laminate", "name": "Laminate", "unit": "per_sheet", "typical_price_range_inr": [950, 3500], "service_or_product": "product", "aliases": ["Sunmica", "Merino", "Greenlam"] },
+        { "id": "veneer", "name": "Veneer", "unit": "per_sheet", "typical_price_range_inr": [1800, 12000], "service_or_product": "product", "aliases": [] },
+        { "id": "hardware", "name": "Hardware (Hinges, Locks, Handles)", "unit": "per_piece", "typical_price_range_inr": [120, 4800], "service_or_product": "product", "aliases": ["Hettich", "Hafele", "Ebco", "Godrej"] },
+        { "id": "modular_kitchen", "name": "Modular Kitchen", "unit": "per_running_ft", "typical_price_range_inr": [3500, 15000], "service_or_product": "service", "aliases": ["modkitch"] },
+        { "id": "wardrobe", "name": "Wardrobe", "unit": "per_sqft", "typical_price_range_inr": [950, 3800], "service_or_product": "service", "aliases": ["almari"] },
+        { "id": "custom_carpentry", "name": "Custom Carpentry", "unit": "lump_sum", "typical_price_range_inr": [12000, 250000], "service_or_product": "service", "aliases": ["badhai work"] }
+      ]
+    },
+    {
+      "id": "furniture",
+      "name": "Furniture",
+      "icon": "sofa",
+      "subcategories": [
+        { "id": "sofa", "name": "Sofa", "unit": "per_piece", "typical_price_range_inr": [18000, 180000], "service_or_product": "product", "aliases": [] },
+        { "id": "bed", "name": "Beds", "unit": "per_piece", "typical_price_range_inr": [12000, 150000], "service_or_product": "product", "aliases": [] },
+        { "id": "dining_set", "name": "Dining Set", "unit": "per_piece", "typical_price_range_inr": [22000, 220000], "service_or_product": "product", "aliases": [] },
+        { "id": "office_furniture", "name": "Office Furniture", "unit": "per_piece", "typical_price_range_inr": [4500, 95000], "service_or_product": "product", "aliases": [] },
+        { "id": "outdoor_furniture", "name": "Outdoor Furniture", "unit": "per_piece", "typical_price_range_inr": [8500, 75000], "service_or_product": "product", "aliases": [] },
+        { "id": "mattress", "name": "Mattress", "unit": "per_piece", "typical_price_range_inr": [6500, 65000], "service_or_product": "product", "aliases": ["Sleepwell", "Kurlon", "Duroflex"] },
+        { "id": "recliner", "name": "Recliner", "unit": "per_piece", "typical_price_range_inr": [22000, 180000], "service_or_product": "product", "aliases": [] }
+      ]
+    },
+    {
+      "id": "lighting_decor",
+      "name": "Lighting & Decor",
+      "icon": "lamp",
+      "subcategories": [
+        { "id": "decorative_lighting", "name": "Decorative Lighting", "unit": "per_piece", "typical_price_range_inr": [1200, 95000], "service_or_product": "product", "aliases": [] },
+        { "id": "profile_lights", "name": "Profile Lights", "unit": "per_running_ft", "typical_price_range_inr": [180, 850], "service_or_product": "product", "aliases": [] },
+        { "id": "led_strips", "name": "LED Strips", "unit": "per_running_ft", "typical_price_range_inr": [55, 320], "service_or_product": "product", "aliases": [] },
+        { "id": "wall_art", "name": "Wall Art", "unit": "per_piece", "typical_price_range_inr": [800, 35000], "service_or_product": "product", "aliases": [] },
+        { "id": "mirrors", "name": "Mirrors", "unit": "per_piece", "typical_price_range_inr": [1500, 38000], "service_or_product": "product", "aliases": [] },
+        { "id": "curtains_blinds", "name": "Curtains & Blinds", "unit": "per_sqft", "typical_price_range_inr": [85, 850], "service_or_product": "both", "aliases": [] },
+        { "id": "rugs", "name": "Rugs", "unit": "per_piece", "typical_price_range_inr": [2200, 95000], "service_or_product": "product", "aliases": ["dari", "carpet"] }
+      ]
+    },
+    {
+      "id": "hvac_cooling",
+      "name": "HVAC & Cooling",
+      "icon": "wind",
+      "subcategories": [
+        { "id": "split_ac", "name": "Split AC", "unit": "per_piece", "typical_price_range_inr": [28000, 95000], "service_or_product": "product", "aliases": ["Daikin", "Voltas", "LG", "Bluestar"] },
+        { "id": "window_ac", "name": "Window AC", "unit": "per_piece", "typical_price_range_inr": [22000, 65000], "service_or_product": "product", "aliases": [] },
+        { "id": "central_ac", "name": "Central AC / VRV", "unit": "lump_sum", "typical_price_range_inr": [180000, 1200000], "service_or_product": "both", "aliases": [] },
+        { "id": "air_cooler", "name": "Air Cooler", "unit": "per_piece", "typical_price_range_inr": [8500, 38000], "service_or_product": "product", "aliases": ["Symphony", "Bajaj"] },
+        { "id": "ducting", "name": "AC Ducting", "unit": "per_running_ft", "typical_price_range_inr": [350, 950], "service_or_product": "service", "aliases": [] },
+        { "id": "ventilation", "name": "Ventilation Fans", "unit": "per_piece", "typical_price_range_inr": [4500, 28000], "service_or_product": "product", "aliases": [] }
+      ]
+    },
+    {
+      "id": "security_automation",
+      "name": "Security & Automation",
+      "icon": "shield",
+      "subcategories": [
+        { "id": "cctv", "name": "CCTV Systems", "unit": "lump_sum", "typical_price_range_inr": [12000, 350000], "service_or_product": "both", "aliases": ["Hikvision", "CP Plus", "Dahua"] },
+        { "id": "video_door_phone", "name": "Video Door Phone", "unit": "per_piece", "typical_price_range_inr": [8500, 45000], "service_or_product": "product", "aliases": [] },
+        { "id": "access_control", "name": "Access Control", "unit": "lump_sum", "typical_price_range_inr": [18000, 250000], "service_or_product": "both", "aliases": [] },
+        { "id": "smart_home", "name": "Smart Home Automation", "unit": "lump_sum", "typical_price_range_inr": [35000, 850000], "service_or_product": "both", "aliases": [] },
+        { "id": "intruder_alarm", "name": "Intruder Alarm", "unit": "lump_sum", "typical_price_range_inr": [12000, 95000], "service_or_product": "both", "aliases": [] },
+        { "id": "safe", "name": "Safes / Vaults", "unit": "per_piece", "typical_price_range_inr": [12000, 280000], "service_or_product": "product", "aliases": ["Godrej safe"] }
+      ]
+    },
+    {
+      "id": "solar_renewable",
+      "name": "Solar & Renewable",
+      "icon": "sun",
+      "subcategories": [
+        { "id": "solar_panel", "name": "Solar Panels", "unit": "per_kw", "typical_price_range_inr": [35000, 65000], "service_or_product": "product", "aliases": ["Tata Solar", "Waaree", "Adani"] },
+        { "id": "solar_water_heater", "name": "Solar Water Heater", "unit": "per_piece", "typical_price_range_inr": [22000, 95000], "service_or_product": "product", "aliases": [] },
+        { "id": "solar_inverter", "name": "Solar Inverter", "unit": "per_piece", "typical_price_range_inr": [28000, 250000], "service_or_product": "product", "aliases": [] },
+        { "id": "solar_battery", "name": "Solar Battery", "unit": "per_piece", "typical_price_range_inr": [12000, 150000], "service_or_product": "product", "aliases": ["Luminous", "Exide"] },
+        { "id": "solar_installation", "name": "Solar Installation", "unit": "per_kw", "typical_price_range_inr": [8000, 18000], "service_or_product": "service", "aliases": [] }
+      ]
+    },
+    {
+      "id": "landscaping_exterior",
+      "name": "Landscaping & Exterior",
+      "icon": "leaf",
+      "subcategories": [
+        { "id": "garden_setup", "name": "Garden Setup", "unit": "per_sqft", "typical_price_range_inr": [85, 480], "service_or_product": "service", "aliases": [] },
+        { "id": "artificial_grass", "name": "Artificial Grass", "unit": "per_sqft", "typical_price_range_inr": [55, 220], "service_or_product": "product", "aliases": ["turf"] },
+        { "id": "paver_blocks", "name": "Paver Blocks", "unit": "per_sqft", "typical_price_range_inr": [45, 180], "service_or_product": "product", "aliases": [] },
+        { "id": "kerb_stones", "name": "Kerb Stones", "unit": "per_running_ft", "typical_price_range_inr": [85, 350], "service_or_product": "product", "aliases": [] },
+        { "id": "garden_furniture", "name": "Garden Furniture", "unit": "per_piece", "typical_price_range_inr": [4500, 65000], "service_or_product": "product", "aliases": [] },
+        { "id": "outdoor_lighting", "name": "Outdoor Lighting", "unit": "per_piece", "typical_price_range_inr": [800, 25000], "service_or_product": "product", "aliases": [] }
+      ]
+    },
+    {
+      "id": "labour_contractors",
+      "name": "Labour & Contractors",
+      "icon": "users",
+      "subcategories": [
+        { "id": "general_contractor", "name": "General Contractor (Turnkey)", "unit": "per_sqft", "typical_price_range_inr": [1400, 3500], "service_or_product": "service", "aliases": ["thekedaar"] },
+        { "id": "mason", "name": "Mason / Raj Mistri", "unit": "per_day", "typical_price_range_inr": [950, 1500], "service_or_product": "service", "aliases": ["raj mistry", "memberi"] },
+        { "id": "plumber", "name": "Plumber", "unit": "per_day", "typical_price_range_inr": [800, 1400], "service_or_product": "service", "aliases": [] },
+        { "id": "electrician", "name": "Electrician", "unit": "per_day", "typical_price_range_inr": [800, 1400], "service_or_product": "service", "aliases": [] },
+        { "id": "painter", "name": "Painter", "unit": "per_day", "typical_price_range_inr": [700, 1200], "service_or_product": "service", "aliases": [] },
+        { "id": "carpenter_labour", "name": "Carpenter (Labour)", "unit": "per_day", "typical_price_range_inr": [900, 1500], "service_or_product": "service", "aliases": [] },
+        { "id": "tile_fitter", "name": "Tile Fitter", "unit": "per_sqft", "typical_price_range_inr": [22, 55], "service_or_product": "service", "aliases": [] },
+        { "id": "ceiling_fitter", "name": "False Ceiling Fitter", "unit": "per_sqft", "typical_price_range_inr": [38, 95], "service_or_product": "service", "aliases": [] },
+        { "id": "pop_worker", "name": "POP / Texture Worker", "unit": "per_sqft", "typical_price_range_inr": [25, 75], "service_or_product": "service", "aliases": [] }
+      ]
+    },
+    {
+      "id": "architecture_design",
+      "name": "Architecture & Design Services",
+      "icon": "compass",
+      "subcategories": [
+        { "id": "architect", "name": "Architect", "unit": "per_sqft", "typical_price_range_inr": [25, 180], "service_or_product": "service", "aliases": [] },
+        { "id": "interior_designer", "name": "Interior Designer", "unit": "per_sqft", "typical_price_range_inr": [55, 350], "service_or_product": "service", "aliases": [] },
+        { "id": "structural_engineer", "name": "Structural Engineer", "unit": "lump_sum", "typical_price_range_inr": [25000, 250000], "service_or_product": "service", "aliases": [] },
+        { "id": "vastu_consultant", "name": "Vastu Consultant", "unit": "lump_sum", "typical_price_range_inr": [8500, 95000], "service_or_product": "service", "aliases": [] },
+        { "id": "3d_visualizer", "name": "3D Visualizer", "unit": "lump_sum", "typical_price_range_inr": [12000, 150000], "service_or_product": "service", "aliases": ["3D rendering"] },
+        { "id": "boq_preparation", "name": "BOQ Preparation", "unit": "lump_sum", "typical_price_range_inr": [8000, 95000], "service_or_product": "service", "aliases": [] }
+      ]
+    },
+    {
+      "id": "logistics_disposal",
+      "name": "Logistics & Disposal",
+      "icon": "truck",
+      "subcategories": [
+        { "id": "material_transport", "name": "Material Transport (Tipper / Truck)", "unit": "per_day", "typical_price_range_inr": [3500, 18000], "service_or_product": "service", "aliases": ["dumper"] },
+        { "id": "debris_removal", "name": "Debris Removal", "unit": "lump_sum", "typical_price_range_inr": [3500, 25000], "service_or_product": "service", "aliases": ["malba"] },
+        { "id": "dumpster_rental", "name": "Dumpster Rental", "unit": "per_day", "typical_price_range_inr": [1800, 8500], "service_or_product": "service", "aliases": [] },
+        { "id": "crane_services", "name": "Crane Services", "unit": "per_day", "typical_price_range_inr": [12000, 95000], "service_or_product": "service", "aliases": [] }
+      ]
+    }
+  ]
+}

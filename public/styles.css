@@ -480,3 +480,80 @@ textarea.form-control { resize: vertical; min-height: 80px; }
   .portal-cards { grid-template-columns: 1fr; }
   .hero h1 { font-size: 2rem; }
 }
+
+/* ─── Construction vertical + Demo banner ─────────────────────────── */
+.demo-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: repeating-linear-gradient(
+    -45deg,
+    #FFC107,
+    #FFC107 12px,
+    #FFB300 12px,
+    #FFB300 24px
+  );
+  color: #2D1B00;
+  padding: .55rem 1rem;
+  text-align: center;
+  font-size: .92rem;
+  font-weight: 600;
+  border-bottom: 2px solid #F57F17;
+  letter-spacing: .02em;
+}
+.demo-banner a {
+  color: #2D1B00;
+  text-decoration: underline;
+  margin-left: .35rem;
+}
+
+.bc-hero {
+  padding: 4rem 1rem 3rem;
+  text-align: center;
+  background: linear-gradient(135deg, #1F4E96 0%, #5A2EA6 100%);
+  color: #fff;
+}
+.bc-hero h1 { font-size: 2.6rem; line-height: 1.15; max-width: 780px; margin: 0 auto; }
+.bc-hero p  { margin-top: 1rem; opacity: .92; max-width: 620px; margin-left: auto; margin-right: auto; }
+.bc-hero .cta-row { display: flex; gap: 1rem; justify-content: center; margin-top: 1.6rem; flex-wrap: wrap; }
+.bc-hero .btn-primary { background: #fff; color: #1F4E96; padding: .8rem 1.6rem; border-radius: 999px; font-weight: 600; }
+.bc-hero .btn-ghost   { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.7); padding: .8rem 1.6rem; border-radius: 999px; font-weight: 600; }
+
+.bc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; max-width: 1100px; margin: -2rem auto 2rem; padding: 0 1rem; }
+.bc-stat { background: var(--card); padding: 1.1rem 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow); }
+.bc-stat .num { font-size: 1.7rem; font-weight: 700; color: #1F4E96; }
+.bc-stat .label { font-size: .82rem; color: var(--text-muted); margin-top: .15rem; text-transform: uppercase; letter-spacing: .04em; }
+
+.bc-section { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+.bc-section h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+.bc-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .9rem; }
+.bc-cat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem; transition: transform .15s, box-shadow .15s; }
+.bc-cat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.bc-cat-card .name { font-weight: 600; }
+.bc-cat-card .meta { font-size: .8rem; color: var(--text-muted); margin-top: .35rem; }
+
+.bc-activity { background: var(--card); border-radius: var(--radius); padding: 1rem 1.2rem; box-shadow: var(--shadow); }
+.bc-activity ul { list-style: none; padding: 0; }
+.bc-activity li { padding: .55rem 0; border-bottom: 1px dashed var(--border); font-size: .92rem; }
+.bc-activity li:last-child { border-bottom: 0; }
+.bc-activity .muted { color: var(--text-muted); }
+
+/* Admin dashboard */
+.admin-shell { max-width: 1180px; margin: 1.5rem auto; padding: 0 1rem; }
+.admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.admin-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem 1.1rem; }
+.admin-card .label { font-size: .78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+.admin-card .num { font-size: 1.7rem; font-weight: 700; }
+.admin-card .num .real { color: #2F855A; }
+.admin-card .num .demo { color: #B7791F; }
+.admin-card .num .sep { color: var(--text-muted); margin: 0 .35rem; }
+
+.admin-section { background: var(--card); border-radius: var(--radius); padding: 1.2rem; margin-bottom: 1.4rem; box-shadow: var(--shadow); }
+.admin-section h2 { font-size: 1.1rem; margin-bottom: .8rem; }
+.alert-row { display: flex; justify-content: space-between; padding: .55rem 0; border-bottom: 1px dashed var(--border); font-size: .9rem; }
+.alert-row .when { color: var(--text-muted); font-size: .8rem; }
+.alert-row .type { font-weight: 600; color: #1F4E96; }
+
+table.admin-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+table.admin-table th, table.admin-table td { padding: .5rem .6rem; text-align: left; border-bottom: 1px solid var(--border); }
+table.admin-table th { background: var(--bg); font-weight: 600; }

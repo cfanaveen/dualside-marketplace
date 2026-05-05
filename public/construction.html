@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BidConnect — Construction Marketplace for North India</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- DEMO_BANNER -->
+
+  <header class="bc-hero">
+    <h1>Construction materials &amp; services. Quoted in hours, not days.</h1>
+    <p>Post what you need. Verified vendors near you quote against each other. You pick the winner.</p>
+    <div class="cta-row">
+      <a class="btn-primary" href="/buyer-broadcast.html">Post a requirement</a>
+      <a class="btn-ghost" href="/vendor-signup.html">List your business</a>
+    </div>
+  </header>
+
+  <section class="bc-stats" id="stats" aria-label="Platform activity">
+    <div class="bc-stat"><div class="num" id="stat-vendors">—</div><div class="label">Vendors</div></div>
+    <div class="bc-stat"><div class="num" id="stat-broadcasts">—</div><div class="label">Broadcasts (30d)</div></div>
+    <div class="bc-stat"><div class="num" id="stat-deals">—</div><div class="label">Deals closed (30d)</div></div>
+    <div class="bc-stat"><div class="num" id="stat-mode">—</div><div class="label">Environment</div></div>
+  </section>
+
+  <section class="bc-section">
+    <h2>Top categories</h2>
+    <div class="bc-cat-grid" id="cat-grid"></div>
+  </section>
+
+  <section class="bc-section">
+    <h2>Recent activity</h2>
+    <div class="bc-activity"><ul id="activity-list"><li class="muted">Loading…</li></ul></div>
+  </section>
+
+  <footer class="bc-section" style="margin-top: 3rem; color: var(--text-muted); font-size: .85rem;">
+    <p>BidConnect is a construction-vertical pivot of DualSide Marketplace. Read about our
+    <a href="/docs/DEMO_PRINCIPLES.md">demo principles</a> &middot;
+    <a href="/admin/reality-check.html">Admin</a></p>
+  </footer>
+
+  <script>
+    async function loadStats() {
+      const r = await fetch('/api/activity/stats');
+      const s = await r.json();
+      document.getElementById('stat-vendors').textContent = s.vendors_total.toLocaleString('en-IN');
+      document.getElementById('stat-broadcasts').textContent = s.broadcasts_30d.toLocaleString('en-IN');
+      document.getElementById('stat-deals').textContent = s.deals_30d.toLocaleString('en-IN');
+      document.getElementById('stat-mode').textContent = s.mode;
+    }
+
+    async function loadCategories() {
+      const r = await fetch('/seed/taxonomy/categories.json');
+      // Fall back to a small static list if the JSON isn't served as static.
+      let cats;
+      try { cats = (await r.json()).categories; } catch { cats = []; }
+      const grid = document.getElementById('cat-grid');
+      grid.innerHTML = '';
+      cats.slice(0, 12).forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'bc-cat-card';
+        div.innerHTML = `<div class="name">${c.name}</div>
+                         <div class="meta">${c.subcategories.length} subcategories</div>`;
+        grid.appendChild(div);
+      });
+      if (cats.length === 0) {
+        grid.innerHTML = '<div class="bc-cat-card muted">Categories load from the construction taxonomy. ' +
+          'Place categories.json under /public/taxonomy or wire a /api/taxonomy endpoint.</div>';
+      }
+    }
+
+    async function loadActivity() {
+      const r = await fetch('/api/activity/recent-activity');
+      const j = await r.json();
+      const list = document.getElementById('activity-list');
+      list.innerHTML = '';
+      if (!j.items.length) {
+        list.innerHTML = '<li class="muted">No activity yet.</li>';
+        return;
+      }
+      j.items.forEach(it => {
+        const li = document.createElement('li');
+        const verb = it.type === 'deal' ? 'closed deal' : 'posted requirement';
+        li.innerHTML = `<strong>${it.title}</strong> — <span class="muted">${verb} in ${it.city}</span>`;
+        list.appendChild(li);
+      });
+    }
+
+    loadStats();
+    loadCategories();
+    loadActivity();
+  </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+{
+  "_comment": "North-India city weights for vendor and buyer distribution. Original weights summed to 104; normalized to 100 below. Localities are real neighborhoods used for synthesizing addresses in demo profiles.",
+  "version": "1.0.0",
+  "cities": [
+    {
+      "id": "delhi",
+      "name": "Delhi",
+      "state": "Delhi",
+      "state_code": "07",
+      "vendor_weight": 24.04,
+      "buyer_weight": 24.04,
+      "key_localities": ["Karol Bagh", "Lajpat Nagar", "Rohini", "Dwarka", "Saket", "Pitampura", "Mayur Vihar", "Janakpuri", "Kalkaji", "Vasant Kunj", "Greater Kailash", "Punjabi Bagh", "Rajouri Garden"]
+    },
+    {
+      "id": "gurugram",
+      "name": "Gurugram",
+      "state": "Haryana",
+      "state_code": "06",
+      "vendor_weight": 11.54,
+      "buyer_weight": 11.54,
+      "key_localities": ["DLF Phase 1", "DLF Phase 2", "DLF Phase 3", "DLF Phase 4", "Sector 14", "Sector 56", "Sushant Lok", "Sohna Road", "Golf Course Road", "MG Road", "Cyber City", "Udyog Vihar"]
+    },
+    {
+      "id": "noida",
+      "name": "Noida",
+      "state": "Uttar Pradesh",
+      "state_code": "09",
+      "vendor_weight": 9.62,
+      "buyer_weight": 9.62,
+      "key_localities": ["Sector 18", "Sector 62", "Sector 137", "Sector 76", "Sector 104", "Sector 50", "Sector 93", "Greater Noida West", "Sector 75", "Sector 16B"]
+    },
+    {
+      "id": "faridabad",
+      "name": "Faridabad",
+      "state": "Haryana",
+      "state_code": "06",
+      "vendor_weight": 6.73,
+      "buyer_weight": 6.73,
+      "key_localities": ["Sector 15", "Sector 21", "NIT", "New Industrial Town", "Sector 86", "Sector 37", "Old Faridabad", "Greater Faridabad"]
+    },
+    {
+      "id": "ghaziabad",
+      "name": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "state_code": "09",
+      "vendor_weight": 6.73,
+      "buyer_weight": 6.73,
+      "key_localities": ["Indirapuram", "Vaishali", "Vasundhara", "Kaushambi", "Crossings Republik", "Raj Nagar Extension", "Sahibabad", "Pratap Vihar"]
+    },
+    {
+      "id": "sonipat",
+      "name": "Sonipat",
+      "state": "Haryana",
+      "state_code": "06",
+      "vendor_weight": 3.85,
+      "buyer_weight": 3.85,
+      "key_localities": ["Sector 14", "Sector 23", "Kundli", "Rai", "Old City", "Sector 7", "Sector 12", "TDI City"]
+    },
+    {
+      "id": "panipat",
+      "name": "Panipat",
+      "state": "Haryana",
+      "state_code": "06",
+      "vendor_weight": 3.85,
+      "buyer_weight": 3.85,
+      "key_localities": ["Model Town", "Sector 11", "Sector 13-17", "Old Industrial Area", "GT Road", "Krishnapura", "Sanoli Road"]
+    },
+    {
+      "id": "jaipur",
+      "name": "Jaipur",
+      "state": "Rajasthan",
+      "state_code": "08",
+      "vendor_weight": 9.62,
+      "buyer_weight": 9.62,
+      "key_localities": ["Vaishali Nagar", "Malviya Nagar", "C-Scheme", "Mansarovar", "Jagatpura", "Tonk Road", "Civil Lines", "Bani Park", "Raja Park", "Vidhyadhar Nagar", "Jhotwara"]
+    },
+    {
+      "id": "chandigarh",
+      "name": "Chandigarh",
+      "state": "Chandigarh",
+      "state_code": "04",
+      "vendor_weight": 4.81,
+      "buyer_weight": 4.81,
+      "key_localities": ["Sector 17", "Sector 22", "Sector 35", "Sector 8", "Sector 26", "Sector 11", "Sector 43", "Manimajra"]
+    },
+    {
+      "id": "panchkula",
+      "name": "Panchkula",
+      "state": "Haryana",
+      "state_code": "06",
+      "vendor_weight": 1.92,
+      "buyer_weight": 1.92,
+      "key_localities": ["Sector 5", "Sector 9", "Sector 10", "Sector 20", "Sector 21", "Pinjore Road", "MDC Sector 4"]
+    },
+    {
+      "id": "dehradun",
+      "name": "Dehradun",
+      "state": "Uttarakhand",
+      "state_code": "05",
+      "vendor_weight": 3.85,
+      "buyer_weight": 3.85,
+      "key_localities": ["Rajpur Road", "Saharanpur Road", "Clement Town", "Race Course", "Patel Nagar", "Sahastradhara Road", "GMS Road", "Vasant Vihar"]
+    },
+    {
+      "id": "meerut",
+      "name": "Meerut",
+      "state": "Uttar Pradesh",
+      "state_code": "09",
+      "vendor_weight": 2.88,
+      "buyer_weight": 2.88,
+      "key_localities": ["Shastri Nagar", "Sadar Bazaar", "Garh Road", "Pallavpuram", "Modipuram", "Civil Lines", "Brahmpuri"]
+    },
+    {
+      "id": "karnal",
+      "name": "Karnal",
+      "state": "Haryana",
+      "state_code": "06",
+      "vendor_weight": 1.92,
+      "buyer_weight": 1.92,
+      "key_localities": ["Sector 6", "Sector 12", "Sector 13", "Mughal Canal", "Old GT Road", "Kunjpura Road", "Mall Road"]
+    },
+    {
+      "id": "rohtak",
+      "name": "Rohtak",
+      "state": "Haryana",
+      "state_code": "06",
+      "vendor_weight": 0.96,
+      "buyer_weight": 0.96,
+      "key_localities": ["Model Town", "Sector 1", "Sector 4", "Sector 14", "Civil Lines", "Delhi Bypass"]
+    },
+    {
+      "id": "ambala",
+      "name": "Ambala",
+      "state": "Haryana",
+      "state_code": "06",
+      "vendor_weight": 0.96,
+      "buyer_weight": 0.96,
+      "key_localities": ["Ambala Cantt", "Ambala City", "Sector 7", "Sector 8", "Sector 9", "Mahesh Nagar"]
+    },
+    {
+      "id": "ludhiana",
+      "name": "Ludhiana",
+      "state": "Punjab",
+      "state_code": "03",
+      "vendor_weight": 2.88,
+      "buyer_weight": 2.88,
+      "key_localities": ["Model Town", "Civil Lines", "Sarabha Nagar", "Pakhowal Road", "Ferozepur Road", "Dugri", "BRS Nagar"]
+    },
+    {
+      "id": "amritsar",
+      "name": "Amritsar",
+      "state": "Punjab",
+      "state_code": "03",
+      "vendor_weight": 1.92,
+      "buyer_weight": 1.92,
+      "key_localities": ["Ranjit Avenue", "Lawrence Road", "Mall Road", "Putlighar", "GT Road", "Green Avenue"]
+    },
+    {
+      "id": "agra",
+      "name": "Agra",
+      "state": "Uttar Pradesh",
+      "state_code": "09",
+      "vendor_weight": 0.96,
+      "buyer_weight": 0.96,
+      "key_localities": ["Sadar Bazaar", "Civil Lines", "Dayalbagh", "Kamla Nagar", "Sikandra", "Khandari"]
+    },
+    {
+      "id": "mathura",
+      "name": "Mathura",
+      "state": "Uttar Pradesh",
+      "state_code": "09",
+      "vendor_weight": 0.96,
+      "buyer_weight": 0.96,
+      "key_localities": ["Govind Nagar", "Vrindavan Road", "Civil Lines", "Krishna Nagar", "Mathura City"]
+    }
+  ]
+}

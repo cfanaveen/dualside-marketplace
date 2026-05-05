@@ -1,6 +1,103 @@
-# DualSide Marketplace
+# DualSide Marketplace · BidConnect (Construction Vertical)
 
-An AI-powered two-sided marketplace built with Claude (claude-opus-4-6), TypeScript, Express, and SQLite.
+An AI-powered two-sided marketplace built with Claude (claude-opus-4-6),
+TypeScript, Express, and SQLite. The `feature/construction-mvp` branch
+adds a North-India construction vertical (working name **BidConnect**)
+on top of the original DualSide product/seller/buyer model.
+
+## Quick orientation
+
+- `src/` — Express API. Original buyer/seller routes are preserved; new
+  construction routes live at `/api/profiles`, `/api/broadcasts`,
+  `/api/quotes`, `/api/admin`, `/api/activity`.
+- `seed/` — taxonomy, demo-data generators, schedulers, cleanup, and
+  audit tooling for the construction vertical's demo environment.
+- `public/` — original landing + buyer/seller portals plus the new
+  `construction.html` landing and `admin/reality-check.html` dashboard.
+- `docs/DEMO_PRINCIPLES.md` — what the demo environment is for and what
+  it is deliberately not. Read this first if you're touching `seed/`.
+- `docs/LAUNCH_CHECKLIST.md` — pre-launch sign-off list.
+
+## Modes
+
+The app runs in one of two modes via the `BIDCONNECT_MODE` env var:
+
+| Mode | DB file | Demo banner | Generators allowed |
+|---|---|---|---|
+| `production` (default) | `marketplace.db` | hidden | refused |
+| `demo` | `marketplace.demo.db` | rendered on every page | allowed |
+
+The two databases are separate files. Demo data cannot leak into
+production — even a hostile prompt can't make it happen, because the
+production environment never opens the demo file.
+
+## Run it
+
+```bash
+npm install
+cp .env.example .env       # add ANTHROPIC_API_KEY
+
+# Production-shaped run (small, real-only data)
+npm run dev
+
+# Demo-shaped run (synthetic data for sales walkthroughs / dev fixtures)
+BIDCONNECT_MODE=demo npm run dev
+```
+
+Then open http://localhost:3000 — production shows the original
+DualSide landing; demo shows the BidConnect construction landing with a
+sticky `DEMO ENVIRONMENT` banner.
+
+## Generating demo data (demo mode only)
+
+```bash
+export BIDCONNECT_MODE=demo
+
+# Sample 10 vendors as JSON, no DB writes
+npx ts-node seed/generators/generate_demo_vendors.ts --dry-run
+
+# 100 vendors and buyers for local poke-testing
+npx ts-node seed/generators/generate_demo_vendors.ts --count 100
+npx ts-node seed/generators/generate_demo_buyers.ts  --count 100
+
+# Generate a day's worth of broadcasts + quotes
+npx ts-node seed/scheduler/broadcast_scheduler.ts --simulate-day 50
+
+# Auto-close overdue broadcasts (cron this every 15 min in demo env)
+npx ts-node seed/scheduler/quote_engine.ts --process-pending
+
+# Refresh per-category liquidity (cron hourly in demo env)
+npx ts-node seed/scheduler/graduation_engine.ts
+
+# Audit integrity + safe cleanup
+npx ts-node seed/cleanup/audit.ts
+npx ts-node seed/cleanup/cleanup.ts --dry-run
+npx ts-node seed/cleanup/cleanup.ts --execute --confirm
+```
+
+## Construction-vertical APIs (real-user pipeline)
+
+| Method | Path | Purpose |
+|---|---|---|
+| POST | `/api/profiles/signup` | Vendor / buyer signup. Writes `is_demo=0`. |
+| GET  | `/api/profiles/:userId` | Fetch profile. |
+| POST | `/api/broadcasts` | Real buyer posts a requirement. |
+| GET  | `/api/broadcasts?vendor_id=...` | Vendor's feed. Real vendors see real broadcasts; demo vendors see demo broadcasts. Cross-leakage is blocked. |
+| GET  | `/api/broadcasts/:id` | Broadcast detail. |
+| GET  | `/api/broadcasts/:id/quotes` | Quotes on a broadcast. |
+| POST | `/api/broadcasts/:id/accept-quote` | Buyer picks a winner; closes the broadcast and writes a deal row. |
+| POST | `/api/quotes` | Vendor submits a quote. Demo→real combinations are rejected. |
+| GET  | `/api/activity/stats` | Public counts, mode-filtered. |
+| GET  | `/api/activity/recent-activity` | Public ticker, mode-filtered. |
+| GET  | `/api/admin/summary` | Real vs demo counts (auth required). |
+| GET  | `/api/admin/alerts` | Real-user alert feed. |
+| GET  | `/api/admin/liquidity` | Per-category liquidity ledger. |
+| POST | `/api/admin/liquidity/recalculate` | Refresh counts; auto-graduate categories. |
+
+Admin endpoints require `x-admin-token: <ADMIN_TOKEN>`. In dev with no
+`ADMIN_TOKEN` set, only `127.0.0.1` is permitted.
+
+## Original DualSide marketplace
 
 ## Features
 

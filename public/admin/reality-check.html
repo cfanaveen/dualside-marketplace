@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reality Check — Admin</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- DEMO_BANNER -->
+  <div class="admin-shell">
+    <h1 style="margin-bottom: .25rem;">Reality Check</h1>
+    <p class="muted" style="margin-bottom: 1rem; color: var(--text-muted);">
+      Real vs synthesized counts. Mode: <strong id="mode">…</strong>
+    </p>
+
+    <div style="margin-bottom: 1rem;">
+      <label>
+        Admin token:
+        <input id="token" type="password" placeholder="x-admin-token" />
+        <button id="loadBtn">Load</button>
+      </label>
+    </div>
+
+    <div class="admin-grid" id="summary"></div>
+
+    <div class="admin-section">
+      <h2>Real-user activity feed</h2>
+      <div id="alerts"></div>
+    </div>
+
+    <div class="admin-section">
+      <h2>Per-category liquidity</h2>
+      <p class="muted" style="font-size: .85rem; color: var(--text-muted); margin-bottom: .8rem;">
+        Categories where real_vendor_count crosses the threshold (default 50)
+        graduate to organic — demo broadcasts in that category stop automatically.
+      </p>
+      <button id="recalc">Recalculate now</button>
+      <div id="liquidity" style="margin-top: 1rem;"></div>
+    </div>
+
+    <div class="admin-section">
+      <h2>Search</h2>
+      <input id="searchQ" placeholder="name, email, phone, GST, business…" style="width: 320px;" />
+      <button id="searchBtn">Search</button>
+      <div id="searchResults" style="margin-top: 1rem;"></div>
+    </div>
+
+    <div class="admin-section">
+      <h2>Actions</h2>
+      <button id="pauseSeed">Pause demo activity</button>
+      <button id="resumeSeed">Resume demo activity</button>
+      <a id="exportLink" href="#" style="margin-left: 1rem;">Export real users (CSV)</a>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let TOKEN = '';
+
+    function authHeaders() { return TOKEN ? { 'x-admin-token': TOKEN } : {}; }
+
+    async function api(path, opts = {}) {
+      const r = await fetch('/api/admin' + path, { ...opts, headers: { ...authHeaders(), 'content-type': 'application/json', ...(opts.headers || {}) } });
+      if (!r.ok) throw new Error((await r.json()).error || ('http_' + r.status));
+      return r.json();
+    }
+
+    async function loadAll() {
+      TOKEN = $('token').value;
+      try {
+        const summary = await api('/summary');
+        $('mode').textContent = summary.mode;
+        $('summary').innerHTML = renderSummary(summary);
+
+        const { alerts } = await api('/alerts');
+        $('alerts').innerHTML = renderAlerts(alerts);
+
+        const { categories } = await api('/liquidity');
+        $('liquidity').innerHTML = renderLiquidity(categories);
+
+        $('exportLink').href = '/api/admin/export-real-users?_t=' + Date.now();
+        $('exportLink').setAttribute('download', 'real_users.csv');
+        $('exportLink').addEventListener('click', async (e) => {
+          e.preventDefault();
+          const r = await fetch('/api/admin/export-real-users', { headers: authHeaders() });
+          const blob = await r.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'real_users.csv'; a.click();
+          URL.revokeObjectURL(url);
+        }, { once: true });
+      } catch (err) {
+        alert('Auth failed: ' + err.message);
+      }
+    }
+
+    function renderSummary(s) {
+      const card = (label, real, demo) => `
+        <div class="admin-card">
+          <div class="label">${label}</div>
+          <div class="num"><span class="real">${real.toLocaleString('en-IN')}</span><span class="sep">real</span><span class="demo">${demo.toLocaleString('en-IN')}</span><span class="sep" style="font-size:.8rem;">demo</span></div>
+        </div>`;
+      return [
+        card('Vendors', s.vendors.real, s.vendors.demo),
+        card('Buyers', s.buyers.real, s.buyers.demo),
+        card('Broadcasts (7d)', s.broadcasts_7d.real, s.broadcasts_7d.demo),
+        card('Quotes (7d)', s.quotes_7d.real, s.quotes_7d.demo),
+        card('Deals (7d)', s.deals_7d.real, s.deals_7d.demo),
+      ].join('');
+    }
+
+    function renderAlerts(alerts) {
+      if (!alerts.length) return '<div class="muted">No alerts yet.</div>';
+      return alerts.map(a => `
+        <div class="alert-row">
+          <div>
+            <div class="type">${a.alert_type}</div>
+            <div class="muted">${a.alert_data || ''}</div>
+          </div>
+          <div class="when">${a.created_at}</div>
+        </div>`).join('');
+    }
+
+    function renderLiquidity(rows) {
+      const r = (cat) => `
+        <tr>
+          <td>${cat.category_id}</td>
+          <td>${cat.real_vendor_count}</td>
+          <td>${cat.real_buyer_count}</td>
+          <td>${cat.demo_broadcasts_enabled ? '✅' : '🛑'}</td>
+          <td>${cat.graduated_to_organic_at ?? '—'}</td>
+          <td>
+            <button onclick="toggleCat('${cat.category_id}', ${cat.demo_broadcasts_enabled ? 0 : 1})">
+              ${cat.demo_broadcasts_enabled ? 'Disable' : 'Enable'} demo
+            </button>
+          </td>
+        </tr>`;
+      return `
+        <table class="admin-table">
+          <thead><tr>
+            <th>Category</th><th>Real vendors</th><th>Real buyers</th>
+            <th>Demo broadcasts</th><th>Graduated</th><th></th>
+          </tr></thead>
+          <tbody>${rows.map(r).join('')}</tbody>
+        </table>`;
+    }
+
+    window.toggleCat = async (id, enabled) => {
+      await api(`/liquidity/${id}/toggle`, { method: 'POST', body: JSON.stringify({ enabled: !!enabled }) });
+      const { categories } = await api('/liquidity');
+      $('liquidity').innerHTML = renderLiquidity(categories);
+    };
+
+    $('loadBtn').addEventListener('click', loadAll);
+    $('recalc').addEventListener('click', async () => {
+      await api('/liquidity/recalculate', { method: 'POST' });
+      const { categories } = await api('/liquidity');
+      $('liquidity').innerHTML = renderLiquidity(categories);
+    });
+    $('pauseSeed').addEventListener('click', () => api('/seed/pause', { method: 'POST' }));
+    $('resumeSeed').addEventListener('click', () => api('/seed/resume', { method: 'POST' }));
+    $('searchBtn').addEventListener('click', async () => {
+      const q = $('searchQ').value;
+      const { results } = await api('/search?q=' + encodeURIComponent(q));
+      $('searchResults').innerHTML = results.length === 0
+        ? '<div class="muted">No results.</div>'
+        : `<table class="admin-table"><thead><tr><th>Name</th><th>Business</th><th>Phone</th><th>Email</th><th>City</th><th>Demo?</th></tr></thead>
+           <tbody>${results.map(r => `<tr><td>${r.name}</td><td>${r.business_name ?? ''}</td><td>${r.phone ?? ''}</td><td>${r.email}</td><td>${r.city ?? ''}</td><td>${r.is_demo ? 'demo' : 'real'}</td></tr>`).join('')}</tbody></table>`;
+    });
+  </script>
+</body>
+</html>
